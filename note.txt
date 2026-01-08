@@ -1,0 +1,7 @@
+export PATH=$PATH:/home/miyeon/esa-snap/bin
+gpt process_full.xml -Psource=S1A_IW_SLC__1SDV_20230712T101407_20230712T101434_049389_05F067_4D27.zip -t processed_pre.dim -f "BEAM-DIMAP" -q 16
+gpt process_full.xml -Psource=S1A_IW_SLC__1SDV_20230805T101409_20230805T101436_049739_05FB20_5CDC.zip -t processed_post.dim -f "BEAM-DIMAP" -q 16
+ls -lh *.dim
+gpt stack.xml -Pmaster="processed_pre.dim" -Pslave="processed_post.dim" -Ptarget="stack_temp.dim" -f "BEAM-DIMAP"
+gpt Write -PsourceProduct="target.dim" -Pfile="full_stack_2band.tif" -PformatName="GeoTIFF-BigTIFF"
+gpt Subset -Ssource="target.dim" -t "full_stack_2band.tif" -f "GeoTIFF-BigTIFF"

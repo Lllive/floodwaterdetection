@@ -1,0 +1,20 @@
+<graph id="Stacking">
+  <version>1.0</version>
+  <node id="ProductSet-Reader">
+    <operator>ProductSet-Reader</operator>
+    <parameters>
+      <fileList>${master},${slave}</fileList>
+    </parameters>
+  </node>
+  <node id="CreateStack">
+    <operator>CreateStack</operator>
+    <sources>
+      <sourceProduct refid="ProductSet-Reader"/>
+    </sources>
+    <parameters>
+      <resamplingType>BILINEAR_INTERPOLATION</resamplingType>
+      <initialOffsetMethod>Product Geolocation</initialOffsetMethod>
+    </parameters>
+  </node>
+</graph>
+```
